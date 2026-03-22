@@ -1,0 +1,4 @@
+interface:
+  display_name: "Power Platform Solution Builder"
+  short_description: "Build full import-ready Power Platform solutions"
+  default_prompt: "Use $power-platform-solution-builder to create a full Microsoft Power Platform solution from these requirements."

@@ -1,0 +1,6 @@
+.DS_Store
+tmp/
+work/
+.power-platform/pac-home/
+output/solution-check/
+output/official_unpacked/
