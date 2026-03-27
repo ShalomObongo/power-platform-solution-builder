@@ -155,16 +155,22 @@ Test at minimum:
 - ~600px width
 - ~480px width if the app must be usable there
 
+When you need real screenshots from an imported app, read [live-visual-qa.md](live-visual-qa.md).
+
 Look for:
 
 - Clipped labels
 - Truncated titles
 - Buttons off-screen
+- Buttons whose visible label disappears even though the control exists
 - Overlapping cards
 - Galleries with hidden metadata
+- Gallery metadata that wraps into adjacent content or cuts words mid-line
 - Forced horizontal scroll
 - Huge fonts inside tiny boxes
 - Empty-state text that wraps outside its card
+- Card headings clipped at the top or bottom
+- Confirmation actions or footer controls hidden below the first viewport
 
 If possible, capture screenshots after import or in a live maker session. If authentication prevents screenshots, state that limitation explicitly and ask the user to verify specific screens.
 

@@ -38,6 +38,8 @@ new-project/
   docs/
     requirements-map.md
     validation-log.md
+  config/
+    powerapp-capture-plan.example.json
   output/
   powerapps_app_src/
   scripts/
@@ -45,6 +47,8 @@ new-project/
     docker-power-platform.sh
     preflight.sh
     check_solution.sh
+    relaunch_dia_live_qa.sh
+    capture_live_powerapp.sh
     pack_canvas_app.sh
     validate_canvas_app.sh
     create_settings.sh
@@ -116,8 +120,10 @@ Immediately review:
 - `.power-platform/project.env`
 - `docs/requirements-map.md`
 - `docs/validation-log.md`
+- `config/powerapp-capture-plan.example.json` if live screenshot QA will matter
 - preset-specific docs under `docs/`
 - `scripts/import_solution.sh`
+- `scripts/relaunch_dia_live_qa.sh` and `scripts/capture_live_powerapp.sh` if you will do live screenshot QA
 
 Then place real source here:
 
@@ -137,4 +143,6 @@ After that:
 1. fill in the environment URL and any missing naming values
 2. map requirements
 3. create or unpack the app and solution source
-4. build and validate with `make validate-app` and `make pack-solution`
+4. tailor `config/powerapp-capture-plan.example.json` for the actual app if you will do live screenshot QA
+5. set `NODE_PATH` to a `playwright-core` install if you will use the live capture runner
+6. build and validate with `make validate-app` and `make pack-solution`

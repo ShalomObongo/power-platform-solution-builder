@@ -1,0 +1,52 @@
+{
+  "name": "my-solution-live-qa",
+  "appUrl": "https://apps.powerapps.com/play/e/<environment-id>/a/<app-id>?tenantId=<tenant-id>",
+  "readyText": "<unique visible text on the first screen>",
+  "widths": [1366, 1024, 768],
+  "dateOffsetDays": 5,
+  "widthModes": {
+    "1366": "submit",
+    "1024": "readonly",
+    "768": "readonly"
+  },
+  "sequences": {
+    "submit": [
+      { "type": "capture", "screen": "landing", "state": "default" },
+      { "type": "click", "locator": "text", "text": "<primary CTA text>" },
+      { "type": "wait", "ms": 1200 },
+      { "type": "captureScrollable", "screen": "form" },
+      { "type": "scroll", "position": "top", "waitMs": 400 },
+      { "type": "fill", "locator": "label", "label": "<field label 1>", "value": "Codex Capture {{stamp}}" },
+      { "type": "fill", "locator": "label", "label": "<field label 2>", "value": "Sample Value" },
+      { "type": "click", "locator": "role", "role": "button", "nameRegex": "<date picker trigger name regex>" },
+      { "type": "click", "locator": "role", "role": "button", "name": "{{dateLabel}}" },
+      { "type": "evaluate", "code": "const button = document.querySelector('button.appmagic-datepicker-ok-button'); if (!button) throw new Error('datepicker confirm button not found'); button.click();" },
+      { "type": "fill", "locator": "label", "label": "<email field label>", "value": "qa.{{stamp}}@example.com" },
+      { "type": "fill", "locator": "label", "label": "<long-text field label>", "value": "Live screenshot QA run for responsive validation." },
+      { "type": "click", "locator": "role", "role": "button", "name": "<submit button accessible name>" },
+      { "type": "waitText", "text": "<confirmation headline>" },
+      { "type": "captureScrollable", "screen": "confirmation" },
+      { "type": "click", "locator": "role", "role": "button", "name": "<navigate to list/detail screen accessible name>" },
+      { "type": "waitText", "text": "<list screen headline>" },
+      { "type": "capture", "screen": "list", "state": "selected" },
+      { "type": "click", "locator": "role", "role": "button", "name": "<open detail/insights accessible name>" },
+      { "type": "waitText", "text": "<detail screen headline>" },
+      { "type": "captureScrollable", "screen": "detail" }
+    ],
+    "readonly": [
+      { "type": "capture", "screen": "landing", "state": "default" },
+      { "type": "click", "locator": "text", "text": "<primary CTA text>" },
+      { "type": "wait", "ms": 1200 },
+      { "type": "captureScrollable", "screen": "form" },
+      { "type": "click", "locator": "role", "role": "button", "name": "<return-home accessible name>" },
+      { "type": "waitText", "text": "<unique visible text on the first screen>" },
+      { "type": "click", "locator": "role", "role": "button", "name": "<open list/detail screen accessible name>" },
+      { "type": "waitText", "text": "<list screen headline>" },
+      { "type": "click", "locator": "label", "label": "<row select accessible label>", "first": true },
+      { "type": "capture", "screen": "list", "state": "selected" },
+      { "type": "click", "locator": "role", "role": "button", "name": "<open detail/insights accessible name>" },
+      { "type": "waitText", "text": "<detail screen headline>" },
+      { "type": "captureScrollable", "screen": "detail" }
+    ]
+  }
+}

@@ -29,6 +29,7 @@ Prefer a solution-first workflow. Treat standalone `.msapp` files as intermediat
 3. If the host `.NET` or PAC installation is unreliable, use `scripts/power_platform_docker.sh` for PAC and PASopa instead of trusting the local runtime.
 4. Read only the references needed for the current phase:
    - Canvas app UX, formulas, or responsiveness: [references/canvas-app-design.md](references/canvas-app-design.md)
+   - Live imported-app screenshots, Dia browser capture, or image-based visual QA: [references/live-visual-qa.md](references/live-visual-qa.md)
    - Flow design, connectors, or connection references: [references/flow-and-connectors.md](references/flow-and-connectors.md)
    - Packaging, checker, import/export, solution versioning: [references/validation-and-alm.md](references/validation-and-alm.md)
    - Formula failures, packaging oddities, auth issues, or visual regressions: [references/troubleshooting.md](references/troubleshooting.md)
@@ -81,6 +82,7 @@ Prefer a solution-first workflow. Treat standalone `.msapp` files as intermediat
 - Run PASopa round-trip validation if the project uses extracted msapp sources.
 - Run `pac canvas validate` on official unpacked app source.
 - Run `pac solution check` on the packaged solution.
+- Capture live screenshots from the imported app when responsiveness or visual quality matters.
 - Fix every formula error, binding error, import-time dependency issue, and obvious design regression before handoff.
 
 ### 8. Package, import, and verify
@@ -98,6 +100,7 @@ Prefer a solution-first workflow. Treat standalone `.msapp` files as intermediat
 - Do not assume the local PAC or `.NET` installation works; verify it. On macOS, Docker fallback is often safer.
 - Do not leave stale checker artifacts, sample files, or inherited placeholders in the final package.
 - Do not claim the app is responsive without testing multiple widths and checking for clipping, overlap, scroll traps, and truncated labels.
+- Do not treat source inspection as enough visual QA when you can attach to a live authenticated browser session and capture the real player.
 
 ## Quick Commands
 
@@ -123,9 +126,12 @@ scripts/power_platform_docker.sh pasopa -pack output/MyApp.msapp powerapps_app_s
 - [references/environment-and-tooling.md](references/environment-and-tooling.md)
 - [references/project-scaffold.md](references/project-scaffold.md)
 - [references/canvas-app-design.md](references/canvas-app-design.md)
+- [references/live-visual-qa.md](references/live-visual-qa.md)
 - [references/flow-and-connectors.md](references/flow-and-connectors.md)
 - [references/validation-and-alm.md](references/validation-and-alm.md)
 - [references/troubleshooting.md](references/troubleshooting.md)
 - [scripts/power_platform_preflight.sh](scripts/power_platform_preflight.sh)
 - [scripts/power_platform_docker.sh](scripts/power_platform_docker.sh)
+- [scripts/relaunch_dia_for_powerapps.sh](scripts/relaunch_dia_for_powerapps.sh)
+- [scripts/powerapp_live_capture.js](scripts/powerapp_live_capture.js)
 - [scripts/scaffold_power_platform_project.py](scripts/scaffold_power_platform_project.py)
